@@ -1,0 +1,267 @@
+<!-- <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>字体大小</title>
+    <style>
+        .zxc1 {
+            font-size: 40px;
+        }
+        .zxc2 {
+            font-size: 30px;
+        }
+        .zxc3 {
+            font-size: 20px;
+        }
+        .zxc4 {
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="zxc1">这是一段文字1</div>
+    <div class="zxc2">这是一段文字2</div>
+    <div class="zxc3">这是一段文字3</div>
+    <div class="zxc4">这是一段文字4</div>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>字体样式实时调节器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+        }
+
+        /* 控制面板样式 */
+        .control-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .control-panel h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 22px;
+        }
+
+        .control-item {
+            margin-bottom: 20px;
+        }
+
+        .control-item label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .control-item input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e0e0e0;
+            outline: none;
+        }
+
+        .control-item input[type="color"] {
+            width: 100%;
+            height: 40px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .control-item select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .value-display {
+            text-align: right;
+            color: #667eea;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* 预览区域样式 */
+        .preview-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .preview-panel h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 22px;
+        }
+
+        .preview-content {
+            border: 2px dashed #ddd;
+            padding: 30px;
+            border-radius: 10px;
+            min-height: 300px;
+            transition: all 0.3s ease;
+        }
+
+        /* 重置按钮 */
+        .reset-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 控制面板 -->
+        <div class="control-panel">
+            <h2>🎨 样式控制</h2>
+            
+            <div class="control-item">
+                <label>字体大小</label>
+                <input type="range" id="fontSize" min="12" max="72" value="40">
+                <div class="value-display" id="fontSizeValue">40px</div>
+            </div>
+
+            <div class="control-item">
+                <label>字体颜色</label>
+                <input type="color" id="fontColor" value="#333333">
+            </div>
+
+            <div class="control-item">
+                <label>字体粗细</label>
+                <select id="fontWeight">
+                    <option value="normal">正常 (normal)</option>
+                    <option value="bold">加粗 (bold)</option>
+                    <option value="100">100</option>
+                    <option value="300">300</option>
+                    <option value="500">500</option>
+                    <option value="700">700</option>
+                    <option value="900">900</option>
+                </select>
+            </div>
+
+            <div class="control-item">
+                <label>行高</label>
+                <input type="range" id="lineHeight" min="1" max="3" step="0.1" value="1.5">
+                <div class="value-display" id="lineHeightValue">1.5</div>
+            </div>
+
+            <div class="control-item">
+                <label>字间距</label>
+                <input type="range" id="letterSpacing" min="0" max="20" value="0">
+                <div class="value-display" id="letterSpacingValue">0px</div>
+            </div>
+
+            <button class="reset-btn" onclick="resetStyles()">🔄 重置样式</button>
+        </div>
+
+        <!-- 预览区域 -->
+        <div class="preview-panel">
+            <h2>👁️ 实时预览</h2>
+            <div class="preview-content" id="previewContent">
+                <h1>这是一段文字 1</h1>
+                <p>这是一段文字 2，用于展示字体样式的实时变化效果。</p>
+                <p>这是一段文字 3，您可以调整左侧控制面板来改变这段文字的样式。</p>
+                <p>这是一段文字 4，所有变化都会立即生效，无需刷新页面。</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取 DOM 元素
+        const previewContent = document.getElementById('previewContent');
+        const fontSize = document.getElementById('fontSize');
+        const fontColor = document.getElementById('fontColor');
+        const fontWeight = document.getElementById('fontWeight');
+        const lineHeight = document.getElementById('lineHeight');
+        const letterSpacing = document.getElementById('letterSpacing');
+
+        // 显示数值的元素
+        const fontSizeValue = document.getElementById('fontSizeValue');
+        const lineHeightValue = document.getElementById('lineHeightValue');
+        const letterSpacingValue = document.getElementById('letterSpacingValue');
+
+        // 实时更新样式函数
+        function updateStyles() {
+            previewContent.style.fontSize = fontSize.value + 'px';
+            previewContent.style.color = fontColor.value;
+            previewContent.style.fontWeight = fontWeight.value;
+            previewContent.style.lineHeight = lineHeight.value;
+            previewContent.style.letterSpacing = letterSpacing.value + 'px';
+
+            // 更新数值显示
+            fontSizeValue.textContent = fontSize.value + 'px';
+            lineHeightValue.textContent = lineHeight.value;
+            letterSpacingValue.textContent = letterSpacing.value + 'px';
+        }
+
+        // 绑定事件监听器
+        fontSize.addEventListener('input', updateStyles);
+        fontColor.addEventListener('input', updateStyles);
+        fontWeight.addEventListener('change', updateStyles);
+        lineHeight.addEventListener('input', updateStyles);
+        letterSpacing.addEventListener('input', updateStyles);
+
+        // 重置样式函数
+        function resetStyles() {
+            fontSize.value = 40;
+            fontColor.value = '#333333';
+            fontWeight.value = 'normal';
+            lineHeight.value = 1.5;
+            letterSpacing.value = 0;
+            updateStyles();
+        }
+
+        // 初始化
+        updateStyles();
+    </script>
+</body>
+</html>
